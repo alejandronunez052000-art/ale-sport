@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrito de Compras </title>
+  <header>
+    <nav>
+      <ul>
+        <li><a href="inicio">Inicio</a></li>
+        <li><a href="nosotros">Nosotros</a></li>
+      </ul>
+    </nav>
+  </header>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f5f5f5;
+    }
+
+    header {
+      background: #007bff;
+      color: white;
+      padding: 15px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    h1 {
+      margin: 0;
+    }
+
+    main {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 30px;
+    }
+
+    .products {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .product {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      width: 200px;
+      text-align: center;
+      padding: 15px;
+      transition: transform 0.2s;
+    }
+
+    .product:hover {
+      transform: scale(1.05);
+    }
+
+    .product img {
+      width: 100%;
+      border-radius: 5px;
+    }
+
+    .addBtn {
+      background-color: #28a745;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 5px;
+    }
+
+    .addBtn:hover {
+      background-color: #218838;
+    }
+
+    .priceBtn {
+      background-color: #ffc107;
+      color: black;
+      border: none;
+      padding: 8px;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 5px;
+    }
+
+    .priceBtn:hover {
+      background-color: #e0a800;
+    }
+
+    .priceDisplay {
+      margin-top: 5px;
+      font-weight: bold;
+    }
+
+    /* === Modal del carrito === */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      overflow: auto;
+      background-color: rgba(0,0,0,0.5);
+    }
+
+    .modal-content {
+      background-color: white;
+      margin: 10% auto;
+      padding: 20px;
+      border-radius: 8px;
+      width: 400px;
+      max-width: 90%;
+      position: relative;
+    }
+
+    .close {
+      color: #aaa;
+      position: absolute;
+      right: 15px;
+      top: 10px;
+      font-size: 28px;
+      cursor: pointer;
+    }
+
+    .close:hover {
+      color: black;
+    }
+
+    #cartItems {
+      list-style: none;
+      padding: 0;
+      margin-top: 15px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    #cartItems li {
+      border-bottom: 1px solid #eee;
+      padding: 8px 0;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    #clearCart {
+      background: #dc3545;
+      color: white;
+      border: none;
+      padding: 10px;
+      width: 100%;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    #clearCart:hover {
+      background: #b52a37;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🛍️ Tienda deportiva</h1>
+    <div class="cart">
+      <button id="cartBtn">🛒 Carrito (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="products">
+      <div class="product" data-name="Camiseta" data-price="20">
+        <img src="imagenes/camiseta.jpg" alt="Camiseta">
+        <h3>Camiseta</h3>
+        <p>$20</p>
+        <button class="addBtn">Agregar al carrito</button>
+        <button class="priceBtn">Mostrar precio</button>
+        <p class="priceDisplay"></p>
+      </div>
+
+      <div class="product" data-name="Pantalón" data-price="15">
+        <img src="imagenes/short.jpg" alt="Pantalón">
+        <h3>Pantalón</h3>
+        <p>$15</p>
+        <button class="addBtn">Agregar al carrito</button>
+        <button class="priceBtn">Mostrar precio</button>
+        <p class="priceDisplay"></p>
+      </div>
+
+      <div class="product" data-name="Zapatillas" data-price="50">
+        <img src="imagenes/tennis.jpg" alt="Zapatillas">
+        <h3>Zapatillas</h3>
+        <p>$50</p>
+        <button class="addBtn">Agregar al carrito</button>
+        <button class="priceBtn">Mostrar precio</button>
+        <p class="priceDisplay"></p>
+      </div>
+
+      <div class="product" data-name="Bincha deportiva" data-price="8">
+        <img src="imagenes/bincha.webp" alt="Bincha deportiva">
+        <h3>Bincha deportiva</h3>
+        <p>$8</p>
+        <button class="addBtn">Agregar al carrito</button>
+        <button class="priceBtn">Mostrar precio</button>
+        <p class="priceDisplay"></p>
+      </div>
+
+      <div class="product" data-name="Raquetas" data-price="35">
+        <img src="imagenes/raquetas.jpg" alt="Raquetas">
+        <h3>Raquetas</h3>
+        <p>$35</p>
+        <button class="addBtn">Agregar al carrito</button>
+        <button class="priceBtn">Mostrar precio</button>
+        <p class="priceDisplay"></p>
+      </div>
+
+      <div class="product" data-name="Mancuernas" data-price="60">
+        <img src="imagenes/mancuernas.jpg" alt="Mancuernas">
+        <h3>Mancuernas</h3>
+        <p>$60</p>
+        <button class="addBtn">Agregar al carrito</button>
+        <button class="priceBtn">Mostrar precio</button>
+        <p class="priceDisplay"></p>
+      </div>
+
+      <div class="product" data-name="Muñequeras" data-price="10">
+        <img src="imagenes/munequeras.jpg" alt="Muñequeras">
+        <h3>Muñequeras</h3>
+        <p>$10</p>
+        <button class="addBtn">Agregar al carrito</button>
+        <button class="priceBtn">Mostrar precio</button>
+        <p class="priceDisplay"></p>
+      </div>
+
+      <div class="product" data-name="Botellas deportivas" data-price="8">
+        <img src="imagenes/botellas.webp" alt="Botellas deportivas">
+        <h3>Botellas deportivas</h3>
+        <p>$8</p>
+        <button class="addBtn">Agregar al carrito</button>
+        <button class="priceBtn">Mostrar precio</button>
+        <p class="priceDisplay"></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal del carrito -->
+  <div id="cartModal" class="modal">
+    <div class="modal-content">
+      <span id="closeModal" class="close">&times;</span>
+      <h2>🧺 carrito de compras</h2>
+      <ul id="cartItems"></ul>
+      <h3 id="cartTotal">Total: $0</h3>
+      <button id="clearCart">Vaciar carrito</button>
+    </div>
+  </div>
+
+  <script>
+    const addButtons = document.querySelectorAll('.addBtn');
+    const priceButtons = document.querySelectorAll('.priceBtn');
+    const cartBtn = document.getElementById('cartBtn');
+    const cartModal = document.getElementById('cartModal');
+    const closeModal = document.getElementById('closeModal');
+    const cartItemsList = document.getElementById('cartItems');
+    const cartTotal = document.getElementById('cartTotal');
+    const cartCount = document.getElementById('cartCount');
+    const clearCartBtn = document.getElementById('clearCart');
+
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    function updateCartUI() {
+      cartItemsList.innerHTML = '';
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        total += item.price;
+        const li = document.createElement('li');
+        li.innerHTML = `
+          ${item.name} - $${item.price}
+          <button onclick="removeItem(${index})">❌</button>
+        `;
+        cartItemsList.appendChild(li);
+      });
+
+      cartTotal.textContent = `Total: $${total}`;
+      cartCount.textContent = cart.length;
+      localStorage.setItem('cart', JSON.stringify(cart));
+    }
+
+    addButtons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const product = e.target.closest('.product');
+        const name = product.dataset.name;
+        const price = parseFloat(product.dataset.price);
+        cart.push({ name, price });
+        updateCartUI();
+      });
+    });
+
+    priceButtons.forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const product = e.target.closest('.product');
+        const priceUSD = parseFloat(product.dataset.price);
+        const priceCRC = (priceUSD * 510).toLocaleString('es-CR');
+        const priceDisplay = product.querySelector('.priceDisplay');
+        priceDisplay.textContent = `$${priceUSD} | ₡${priceCRC}`;
+      });
+    });
+
+    window.removeItem = function(index) {
+      cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    clearCartBtn.addEventListener('click', () => {
+      cart = [];
+      updateCartUI();
+    });
+
+    cartBtn.addEventListener('click', () => {
+      cartModal.style.display = 'block';
+    });
+
+    closeModal.addEventListener('click', () => {
+      cartModal.style.display = 'none';
+    });
+
+    window.addEventListener('click', (e) => {
+      if (e.target === cartModal) {
+        cartModal.style.display = 'none';
+      }
+    });
+
+    updateCartUI();
+  </script>
+</body>
+</html>

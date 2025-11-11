@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ale'sport</title>
+    <meta name="description" content="Ale'sport: 🏃‍♂️💥 ¡Prepárate para llevar tu entrenamiento al siguiente nivel! 💥🏃‍♀️ Tenemos todo lo que necesitas: zapatillas, ropa deportiva, accesorios y equipos de las mejores marcas. 🏋️‍♂️⚽🏀">
+    <style>
+        /* Tema claro y oscuro */
+        body.light {
+            background-color: #f0f4f8;
+            color: #1a1a1a;
+            transition: background-color 0.3s, color 0.3s;
+        }
+        body.dark {
+            background-color: #121212;
+            color: #f5f5f5;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* Enlaces */
+        a {
+            color: #0077cc;
+            text-decoration: none;
+        }
+        a:hover {
+            color: #ff6600;
+        }
+
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1em 2em;
+            background-color: #c45409;
+            color: white;
+            flex-wrap: wrap;
+            border-bottom: 4px solid #0dddb0;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            gap: 1em;
+        }
+        nav ul li a {
+            color: white;
+            font-weight: bold;
+        }
+        nav ul li a:hover {
+            color: #ffdd00;
+        }
+
+        /* Botón de tema */
+        button#toggleTheme {
+            padding: 0.5em 1em;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            background-color: #0c25ff;
+            color: white;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        button#toggleTheme:hover {
+            background-color: #049b2a;
+        }
+
+        /* Secciones */
+        section {
+            padding: 2em;
+            margin: 1em auto;
+            max-width: 1000px;
+            border-radius: 10px;
+            background-color: rgba(255,255,255,0.9);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            transition: background-color 0.3s, color 0.3s;
+        }
+        body.dark section {
+            background-color: rgba(30,30,30,0.9);
+        }
+
+        /* Títulos */
+        h1, h2 {
+            color: #000000;
+        }
+        body.dark h1, body.dark h2 {
+            color: #d8d8d8;
+        }
+
+        /* Tabla de productos */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1em;
+        }
+        table, th, td {
+            border: 1px solid #999;
+        }
+        th {
+            background-color: #00ff80;
+            color: white;
+        }
+        td {
+            background-color: #f0f4f8;
+        }
+        tbody tr:nth-child(even) td {
+            background-color: #e0ecf8;
+        }
+        body.dark th {
+            background-color: #0077cc;
+        }
+        body.dark td {
+            background-color: #ffffff;
+            color: #f0f0f0;
+        }
+        body.dark tbody tr:nth-child(even) td {
+            background-color: #1f1f1f;
+        }
+
+        /* Formulario */
+        form input, form textarea {
+            width: 100%;
+            padding: 0.5em;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            margin-top: 0.3em;
+            margin-bottom: 1em;
+            box-sizing: border-box;
+        }
+        form input[type="submit"] {
+            background-color: #d60f0f;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        form input[type="submit"]:hover {
+            background-color: #0077cc;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 1em;
+            background-color: #fa8705;
+            color: white;
+            margin-top: 2em;
+        }
+
+        /* Centrar imágenes */
+        img {
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="light">
+
+    <header>
+        <h1>💥 Ale'sport 💥</h1>
+        <div style="display: flex; align-items: center; gap: 1em;">
+            <nav>
+                <ul>
+                    <li><a href="inicio">Inicio</a></li>
+                    <li><a href="carrito/carrito.html">productos</a></li>
+                    <li><a href="nosotros">nosotros</a></li>
+                </ul>
+            </nav>
+            <button id="toggleTheme">Cambiar a oscuro</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Sección Inicio -->
+        <section id="inicio" aria-labelledby="titulo-inicio">
+            <center><h2 id="titulo-inicio">Bienvenidos a Ale'sport</h2></center>
+            <center><p>Aquí podrás encontrar todo en ropa deportiva, accesorios y más.</p></center>
+            <center><img src="images/sport.jpg" width="400" height="400" alt="Imagen deporte"></center>
+        </section>
+
+        <!-- Sección Sobre Nosotros -->
+        <section id="sobre" aria-labelledby="titulo-sobre">
+            <center><h2 id="titulo-sobre">Acerca del proyecto</h2></center>
+            <p>En Ale'sport, vivimos y respiramos deporte. Sabemos que cada paso, cada salto y cada meta cuenta, y por eso te ofrecemos lo mejor en equipamiento deportivo: desde ropa y calzado hasta accesorios de alto rendimiento para todos los niveles.
+
+Nuestro compromiso es contigo: calidad, innovación y asesoramiento personalizado para que lleves tu pasión al siguiente nivel.
+
+Visítanos hoy y descubre cómo podemos acompañarte en cada entrenamiento, partido y aventura. Porque en Ale'sport, el deporte no es solo un juego… es nuestra forma de vivir.</p>
+        </section>
+
+            <center><p>También puedes visitar nuestro perfil en 
+                <a href="https://www.instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a> |
+                <a href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>.
+            </p></center>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 Ale'sport</p>
+    </footer>
+
+    <script>
+        const button = document.getElementById('toggleTheme');
+        const body = document.body;
+
+        button.addEventListener('click', () => {
+            if (body.classList.contains('light')) {
+                body.classList.replace('light', 'dark');
+                button.textContent = 'Cambiar a claro';
+            } else {
+                body.classList.replace('dark', 'light');
+                button.textContent = 'Cambiar a oscuro';
+            }
+        });
+    </script>
+</body>
+</html>
